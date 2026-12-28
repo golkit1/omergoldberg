@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>עץ האמנים</title>
+<meta name="claude:search" content="עץ אמנים אינטראקטיבי בעברית: 27 אמנים מסודרים בשישה ענפים לפי החומר של היצירה. לוחצים על שם ונפתח חלון עם עבודות מרכזיות, הסבר קצר וקישורים. יש חיפוש ומעבר בין אמנים קרובים. מפת אמנים, אינדקס אמנים, artist map, artist tree.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141216);--ink:light-dark(#17141a,#f6f2ee);--soft:light-dark(#eceaef,#2b2730);--mut:light-dark(#5b5561,#b5adbb);--red:light-dark(#d2331b,#ff7a5f);--yel:#ffd21f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Secular One",Assistant,Arial,sans-serif;font-weight:400;line-height:1.1;margin:0}
+a{color:var(--red);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--yel);color:#17141a;padding:clamp(20px,4vw,40px) max(16px,4vw)}
+header h1{font-size:clamp(34px,6vw,52px)}
+header p{margin:8px 0 16px;max-width:60ch}
+#q{width:min(100%,340px);height:46px;padding:0 14px;border:2px solid #17141a;border-radius:0;background:#fff;color:#17141a;font-size:17px}
+#q::placeholder{color:#5b5561}
+</style>
+<header>
+<h1>עץ האמנים</h1>
+<p>ממה עשויה היצירה? שישה ענפים, 27 אמנים. לחיצה על שם פותחת חלון עם עבודות מרכזיות וקישורים. השמות בצהוב הם אלה שעמר העלה בעצמו.</p>
+<input id="q" type="search" placeholder="חיפוש אמן או עבודה" aria-label="חיפוש אמן או עבודה">
+</header>
+<style>
+main{padding:28px max(16px,4vw) 48px}
+#tree{border-inline-start:8px solid var(--ink);max-width:1240px;margin:0 auto}
+.br{position:relative;padding:14px 44px 22px 0;padding-inline:44px 0}
+.br::before{content:"";position:absolute;inset-inline-start:0;top:31px;width:32px;height:8px;background:var(--ink)}
+.br h2{font-size:26px;margin-bottom:12px}
+.br div{display:flex;flex-wrap:wrap;gap:10px}
+.br button{min-height:48px;padding:6px 16px;border:0;background:var(--soft);font-weight:600;font-size:18px;cursor:pointer;transition:transform .15s}
+.br button:hover{transform:translateY(-3px)}
+.br button.me{background:var(--yel);color:#17141a}
+#none{max-width:1240px;margin:20px auto}
+</style>
+<main>
+<div id="tree"></div>
+<p id="none" hidden>אין התאמה. אפשר לנסות שם אחר או מילה מתוך שם של עבודה.</p>
+</main>
+<style>
+dialog{width:min(680px,calc(100vw - 24px));max-height:88vh;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(15,10,20,.68)}
+#top{position:sticky;top:0;display:flex;gap:12px;align-items:start;justify-content:space-between;padding:18px 22px;background:var(--soft);z-index:1}
+#top.me{background:var(--yel);color:#17141a}
+#top h2{font-size:32px}
+#en{margin:2px 0 0;direction:ltr;text-align:right}
+#x{flex:none;width:44px;height:44px;border:2px solid currentColor;background:none;font-size:22px;line-height:1;cursor:pointer}
+#body{padding:18px 22px 24px}
+#body>p{margin:0 0 8px}
+.w{padding:16px 0;border-top:2px solid var(--soft)}
+.w h3{font-size:21px}
+.w small{display:block;font-size:15px;color:var(--mut);direction:ltr;text-align:right}
+.w p{margin:6px 0}
+.w nav,#more{display:flex;flex-wrap:wrap;gap:4px 22px}
+.w a,#more a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.rel{display:block;width:100%;text-align:start;border:0;border-inline-start:6px solid var(--red);background:var(--soft);padding:12px 14px;margin:10px 0;cursor:pointer}
+.rel b{display:block}
+#pn{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+#pn button{min-height:46px;padding:4px 16px;border:2px solid var(--ink);background:none;font-weight:700;cursor:pointer}
+</style>
+<dialog id="d" aria-labelledby="nm">
+<div id="top"><div><h2 id="nm"></h2><p id="en" lang="en"></p></div><button id="x" aria-label="סגירה">✕</button></div>
+<div id="body"></div>
+</dialog>
+<script>
+{
+// [id, שם, שם באנגלית, משפט, העלה בעצמו, [[עבודה, שם מקורי ושנה, הסבר, קישור]], קישור לעוד]
+const B=[
+["אור, מסך וצילום",[
+["campbell","ג'ים קמפבל","Jim Campbell","מהנדס שהפך לאמן, ובודק כמה מעט מידע צריך כדי לזהות תמונה.",0,[
+["יום ללילה","Day for Night, 2018","כ־11,000 נוריות בראש מגדל בסן פרנסיסקו מציגות בלילה תמונות שצולמו בעיר באותו יום.","https://salesforcetower.com/artwork/"],
+["אור מפוזר","Scattered Light, 2010","מאות נורות תלויות במרחב של פארק. מקרוב הן נקודות אור, ומרחוק הן מתחברות לדמויות בתנועה.","https://en.wikipedia.org/wiki/Jim_Campbell_(artist)"]],"https://www.jimcampbell.tv"],
+["miyajima","טאצואו מיאג'ימה","Tatsuo Miyajima","מונים דיגיטליים של נוריות שסופרים חיים, מוות וזמן.",0,[
+["מגה־מוות","Mega Death, 1999","קיר של מוני אור. כל מונה הוא חיים של אדם, וחושך בא במקום הספרה אפס.","https://tatsuomiyajima.com/?p=608"],
+["ריק סופר","Counter Void, 2003","ספרות ענק על קיר רחוב בטוקיו, שמכניסות מחשבה על מוות לאזור בילויים.","https://tatsuomiyajima.com/?p=637"],
+["ים של זמן, טוהוקו","Sea of Time – TOHOKU","פרויקט מתמשך שבו אנשים מהציבור קובעים את קצב הספירה של המונים.","https://tatsuomiyajima.com/category/work-projects/site-specific-works/"]],"https://tatsuomiyajima.com/category/work-projects/page/7"],
+["villareal","ליאו ויאריאל","Leo Villareal","נוריות ותוכנה שיוצרות דפוסי אור על מבנים שלמים.",0,[
+["אורות המפרץ","The Bay Lights, 2013","25,000 נוריות לבנות על כבלי גשר המפרץ בסן פרנסיסקו.","https://artsandculture.google.com/asset/the-bay-lights/2wGoCsTJiirVYQ"],
+["רב־יקום","Multiverse, 2008","מסדרון בגלריה הלאומית בוושינגטון שעוטף את העוברים בו באור.","https://elephant.art/leo-villareals-light-installations-dazzle-at-londons-pace-gallery/"],
+["נהר מואר","Illuminated River, 2019–2021","תאורה מתוכנתת על תשעה גשרים לאורך התמזה בלונדון.","https://artsandculture.google.com/story/wQVBpY1-q-WGKA"]],"https://villareal.net/"],
+["holzer","ג'ני הולצר","Jenny Holzer","טקסט כחומר: משפטים קצרים על שלטי נוריות, אבן ומבנים.",0,[
+["אמיתות","Truisms, 1977–1979","משפטים קצרים שנשמעים כמו אמת מוסכמת, שיצאו מהגלריה אל הרחוב ואל כיכר טיימס.","https://wallpaper.com/art/jenny-holzer-retrospective-guggenheim-museum-bilbao"],
+["מיצב לגוגנהיים","Installation for the Guggenheim, 1989 / 2024","פס נוריות עם טקסט שמטפס לאורך הספירלה של המוזיאון בניו יורק.","https://www.surfacemag.com/articles/jenny-holzers-guggenheim-truisms/"],
+["מיצב לבילבאו","Installation for Bilbao, 1997","תשעה עמודי נוריות גבוהים שהמילים זורמות בהם לגובה.","https://www.guggenheim-bilbao.es/en/the-collection/works/installation-for-bilbao"]],"https://massmoca.org/event/jenny-holzer/"],
+["viola","ביל ויולה","Bill Viola","וידאו איטי מאוד, שמתנהג כמו ציור דתי.",0,[
+["הטריפטיך של נאנט","Nantes Triptych, 1992","שלושה מסכים: לידה, גוף במים ומוות, זה לצד זה.","https://www.tate.org.uk/art/artworks/viola-nantes-triptych-t06854"],
+["חמישה מלאכים למילניום","Five Angels for the Millennium, 2001","חמש הקרנות בחדר חשוך, עם גוף שצולל ועולה במים בהילוך איטי.","https://www.tate.org.uk/art/artworks/viola-five-angels-for-the-millennium-t11805"],
+["קדושים מעונים","Martyrs (Earth, Air, Fire, Water), 2014","ארבעה מסכים, ובכל אחד אדם שעומד מול איתן טבע אחר.","https://www.tate.org.uk/art/artworks/viola-martyrs-earth-air-fire-water-t14507"]],"https://www.tate.org.uk/art/artists/bill-viola-2333"],
+["greenberg","נגה גרינברג","Noga Greenberg","צילום אנלוגי של אור, סף ומרחבי ביניים בין הבית לחלל התערוכה.",0,[
+["סמיכות","תערוכת יחיד, גלריית אמן, ירושלים","צילומים של חלל הגלריה לצד צילומים מהבית. יש כאן חיפוש תמונות בלבד.",""]],""]]],
+["ציור",[
+["reisman","אורי ריזמן","Ori Reisman","נוף ואנשי קיבוץ שמצטמצמים לכמה משטחי צבע גדולים.",1,[
+["שדרת עצי חרוב","Carob Tree Boulevard, 1960s","ציור גבוה ממוזיאון ישראל, שבו שדרה הופכת לצורות של צבע.","https://data.europeana.eu/en/item/2024918/photography_ProvidedCHO_The_Israel_Museum__Jerusalem_296614"],
+["נוף בגליל","Landscape in the Galilee, c. 1975","אופק גבוה ומבט מלמעלה מושכים את העין אל הקרקע.","https://newcriterion.com/dispatch/unstable-horizons/"],
+["בית בנוף","House in the Landscape, late 1960s","בית בודד בתוך משטחים רחבים. מופיע באותה כתבה.","https://newcriterion.com/dispatch/unstable-horizons/"]],"https://tiroche.co.il/paintings-authors/ori-reisman"],
+["kandinsky","וסילי קנדינסקי","Wassily Kandinsky","מחלוצי ההפשטה, שחשב על צבע וצורה כמו על מוזיקה.",0,[
+["קומפוזיציה 7","Composition VII, 1913","מערבולת גדולה של צבע, שתוארה לא פעם כאופראית.","https://www.dailyartmagazine.com/wassily-kandinsky-paintings-you-should-know/"],
+["קומפוזיציה 8","Composition VIII, 1923","עיגולים, משולשים וקווים במקום הסערה: גאומטריה עם קצב.","https://www.getdailyart.com/en/17785/wassily-kandinsky/composition-viii"],
+["כמה עיגולים","Several Circles, 1926","עיגולים צבעוניים מרחפים על רקע כהה, כמעט כמו חלל.","https://artincontext.org/several-circles-by-wassily-kandinsky/"]],"https://www.theartstory.org/amp/artist/kandinsky-wassily/artworks/"],
+["weischer","מתיאס ויישר","Matthias Weischer","חדרים ריקים שנראים כמו תפאורה או זיכרון.",1,[
+["ללא כותרת","Untitled, 2000","בית בפרוור, ששכבות צבע עבות הופכות אותו למלאכותי.","https://umma.umich.edu/objects/untitled-2015-2-99/"],
+["במה","Bühne, 2003","ציור רחב, ושמו מתאר את השיטה: חדר כבמה. צריך לגלול בעמוד.","https://grimmgallery.com/artists/27-matthias-weischer/?skip=27"],
+["בית קלפים 2","Kartenhaus II, 2006","ארבעה על ארבעה מטרים, ושם שמרמז על מבנה שעלול לקרוס. צריך לגלול בעמוד.","https://www.galeriejudin.com/artist/matthias-weischer/"]],"https://www.galeriejudin.com/artist/matthias-weischer/"],
+["armitage","מייקל ארמיטאג'","Michael Armitage","צייר קנייתי־בריטי שמצייר בשמן על בד מקליפת עץ.",1,[
+["צו גן העדן","The Paradise Edict, 2019","נוף טרופי מפתה, ובתוכו דמויות רפאים ואלימות.","https://artreview.com/history-and-homeland-in-michael-armitage-luminous-opaque-paintings/"],
+["הארץ המובטחת","The Promised Land, 2019","עצרת פוליטית בקניה שמתפרקת לענני גז מדמיע.","https://hyperallergic.com/526153/projects-110-michael-armitage-at-the-museum-of-modern-art/"],
+["ענידה","Necklacing, 2016","ציור קשה על אלימות של המון. מופיע באותה כתבה.","https://hyperallergic.com/526153/projects-110-michael-armitage-at-the-museum-of-modern-art/"]],"https://www.davidzwirner.com/artists/michael-armitage"]]],
+["קול ותדר",[
+["cardiff","ג'נט קרדיף","Janet Cardiff","קול במרחב, לבד ועם ג'ורג' ביורס מילר.",0,[
+["המוטט בארבעים קולות","The Forty Part Motet, 2001","ארבעים רמקולים באליפסה, קול אחד בכל רמקול. אפשר ללכת בין הזמרים.","https://cardiffmiller.com/?p=24"],
+["רצח העורבים","The Murder of Crows, 2008","98 רמקולים בחלל גדול יוצרים חלום של צליל.","https://cardiffmiller.com/installations/the-murder-of-crows/"],
+["התקרית באגם מוריאל","The Muriel Lake Incident, 1999","בית קולנוע מיניאטורי שהצליל בו מערבב סרט ומציאות.","https://tate.org.uk/whats-on/tate-liverpool/janet-cardiff"]],"https://cardiffmiller.com/"],
+["marclay","כריסטיאן מרקלי","Christian Marclay","קולאז' של צליל ודימוי, מתקליטים ועד סרטים.",0,[
+["השעון","The Clock, 2010","סרט של 24 שעות מאלפי קטעי קולנוע, שמראה תמיד את השעה האמיתית.","https://www.moma.org/collection/works/152288"],
+["רביעיית וידאו","Video Quartet, 2002","ארבעה מסכים ומאות קטעי סרטים שהופכים ליצירה מוזיקלית אחת.","https://whitney.org/collection/works/25624"],
+["גרירת גיטרה","Guitar Drag, 2000","גיטרה מחוברת למגבר נגררת מאחורי טנדר. מחווה לרוק וגם אזכור לרצח גזעני.","https://bard.emuseum.com/objects/2177/guitar-drag"]],"https://www.whitecube.com/artists/marclay"],
+["perich","טריסטן פריץ'","Tristan Perich","אלקטרוניקה חשופה וצליל של סיבית אחת.",0,[
+["קיר מיקרוטונלי","Microtonal Wall, 2011","1,500 רמקולים קטנים, כל אחד בתדר אחר. ההליכה לאורך הקיר משנה את הצליל.","https://hyperallergic.com/the-digital-literacy-of-tristan-perichs-sound"],
+["סימפוניה בסיבית אחת","1-Bit Symphony, 2010","מעגל חשמלי בקופסת דיסק שמנגן יצירה של ארבעים דקות.","https://arts.mit.edu/tristan-perichs-1-bit-symphony"],
+["רישומי מכונה","Machine Drawings","מנועים מושכים עט לפי קוד, וסדר ואקראיות מציירים יחד.","https://rhizome.org/community/19371/"]],"http://www.tristanperich.com/"],
+["philipsz","סוזן פיליפס","Susan Philipsz","שירה וצליל שמשנים את התחושה של מקום.",0,[
+["ארצות השפלה","Lowlands, 2008–2010","קולה שר קינה סקוטית מתחת לגשרים בגלזגו. עבודת הסאונד הראשונה שזכתה בפרס טרנר.","https://visualarts.britishcouncil.org/collection/artists/philipsz-susan-1965/object/lowlands-philipsz-2008-p8533"],
+["אטיוד לכלי מיתר","Study for Strings, 2012","יצירה שהלחין פאבל האס בטרזיינשטט, מפורקת לצלילים ומושמעת בתחנת רכבת.","https://britishart.yale.edu/videos/home-artists-conversation-susan-philipsz"]],"https://channel.louisiana.dk/video/susan-philipsz-song-as-a-trigger-of-memory"],
+["nicolai","קרסטן ניקולאי","Carsten Nicolai (Alva Noto)","אמן ומוזיקאי שהופך תדרים לצורה.",0,[
+["יונידיספליי","unidisplay, 2012","הקרנה ארוכה בין מראות, שנראית אינסופית ומשחקת בתפיסה.","https://artsandculture.google.com/story/LQXR_HDpGIUxKg"],
+["אמבט גלים","wellenwanne lfo, 2012","תדרים נמוכים שלא שומעים מרעידים מים, והאור מראה את הגלים.","https://www.moma.org/interactives/exhibitions/2013/soundings/artists/8/works/"]],"https://www.carstennicolai.de"]]],
+["חומר שמצלצל",[
+["suzuki","יורי סוזוקי","Yuri Suzuki","פסלי צליל צבעוניים שהקהל משחק איתם.",0,[
+["פריחה קולית","Sonic Bloom, 2021","פרח של קרני דיבור צבעוניות בלונדון, שדרכן אנשים מדברים ומקשיבים.","https://www.dezeen.com/?p=1706684"],
+["נראה כמו מוזיקה","Looks Like Music, 2013","מכוניות קטנות נוסעות על קו שהקהל מצייר ומנגנות לפי הצבעים.","https://www.designboom.com/technology/yuri-suzuki-looks-like-music-audiovisual-installation-at-mudam/"],
+["גן שעשועים קולי","Sonic Playground, 2018","פסלים שמשנים ומעבירים צליל ברחבת מוזיאון באטלנטה.","https://www.creativeapplications.net/people/yuri-suzuki/"]],"https://designboom.com/tag/yuri-suzuki"],
+["demarinis","פול דמריניס","Paul DeMarinis","ארכאולוגיה של טכנולוגיות צליל ותקשורת.",0,[
+["אפקט אדיסון","The Edison Effect, 1989–1996","קרני לייזר סורקות תקליטים עתיקים ומפיקות מהם צליל חדש.","https://en.wikipedia.org/wiki/Paul_DeMarinis"],
+["השליח","The Messenger, 1998–2006","הודעות דואר אלקטרוני נמסרות אות אחר אות במכשירים בהשראת הטלגרף.","https://en.wikipedia.org/wiki/Paul_DeMarinis"],
+["ציפורי אש","Firebirds, 2004","להבות משמשות כרמקולים ומשמיעות דיבור.","https://en.wikipedia.org/wiki/Paul_DeMarinis"]],"https://pauldemarinis.org"],
+["ferracin","מרתה פראצ'ין","Marta Ferracin","חומרים טבעיים שרוטטים על ממברנות של רמקולים.",0,[
+["חומר רוטט (צלילי)","materia vibrante (sonora), 2016","שמונה ערוצי צליל מניעים חומרים מהטבע. הקישור הוא לסרטון של הפעלת המיצב.","https://vimeo.com/156129676"]],""],
+["bertoia","הארי ברטויה","Harry Bertoia","מוטות מתכת שמצלצלים במגע, בלי רמקול.",0,[
+["פסל טונאלי","Tonal Sculpture, 1977","מוטות מתכת שכל עובי ואורך שלהם נותן צליל אחר.","https://www.nga.gov/artworks/65690-tonal-sculpture"],
+["אסם הסונאמביינט","Sonambient barn","אסם אבן בפנסילבניה עם כתשעים פסלי צליל, שהיה גם אולפן ההקלטות שלו.","https://madmuseum.org/exhibition/atmosphere-enjoyment"],
+["להאזנה: פסלי הסונאמביינט","NPR, 2016","כתבת רדיו עם הקלטות של הפסלים.","https://www.npr.org/2016/03/26/468881945/sound-sculptor-harry-bertoia-created-musical-meditative-art"]],"https://www.sothebys.com/en/digital-catalogues/bertoia-the-sonambient-barn-collection"]]],
+["תנועה ומנגנון",[
+["horn","רבקה הורן","Rebecca Horn","מהרחבות גוף לבישות ועד מכונות שמתנהגות כמעט כמו יצורים חיים.",1,[
+["חד־קרן","Unicorn, 1970–1972","קרן ארוכה על הראש, שמאלצת את הלובשת ללכת זקוף ולאט.","https://www.tate.org.uk/art/artworks/horn-unicorn-t07842"],
+["מסכת עפרונות","Pencil Mask, 1972","עפרונות על רצועות סביב הפנים, ותנועת הראש מציירת על הקיר.","https://www.tate.org.uk/art/artworks/horn-pencil-mask-t07847"],
+["בלט הנקרים","Ballet of the Woodpeckers, 1986","פטישים ממונעים מקישים על מראות סביב הצופה.","https://www.tate.org.uk/art/artworks/horn-ballet-of-the-woodpeckers-t06551"],
+["קונצרט לאנרכיה","Concert for Anarchy, 1990","פסנתר כנף תלוי הפוך, פולט את קלידיו ואוסף אותם בחזרה.","https://www.tate.org.uk/art/artworks/horn-concert-for-anarchy-t07517"]],"https://www.tate.org.uk/art/artists/rebecca-horn-2269"],
+["zimoun","זימון","Zimoun","מאות מנועים קטנים וחומרים פשוטים שיוצרים ים של צליל.",0,[
+["329 מנועים, כדורי צמר גפן, מכל","329 prepared dc-motors, cotton balls, toluene tank, 2013","מיצב קבוע בתוך מכל תעשייתי ישן בשווייץ.","https://www.wallpaper.com/art/swiss-artist-zimouns-sound-installation-in-dottikon-switzerland"],
+["510 מנועים, חבל, מקלות עץ","510 prepared dc-motors, 2142 m rope, wooden sticks, 2019","יער של חבלים ומקלות שמקישים על הרצפה.","https://www.ignant.com/?p=333651"],
+["סרטון: עבודות נבחרות","Selected works, 2008–2025","סקירה של 24 דקות. הדרך הטובה ביותר לשמוע אותו.","https://vimeo.com/7235817"]],"https://www.thisiscolossal.com/2025/05/zimoun-installations/"],
+["sharabani","רונן שרעבני","Ronen Sharabani","מטוטלות, וידאו והקרנות על חול, בין כאוס לסדר.",0,[
+["תהודה 4145","Resonance 4145, 2023","מטוטלות בשישה־עשר ערוצי צליל, שמתפזרות ומסתנכרנות.","https://en-arts.tau.ac.il/node/3344"],
+["אנכים","Plummets, 2020","עשרה אנכים לאורך אכסדרה, שעוברים מכאוס לסנכרון מלא.","https://www.openu.ac.il/academic/general/catalog-makom/82/"],
+["קשרים","Strings Attached","פרויקט דיגיטלי במוזיאון תל אביב, עם הכיסא כדימוי חוזר.","https://tamuseum.org.il/en/exhibition/ronen-sharabani-strings-attached/"]],"https://en-arts.tau.ac.il/gallery/mindronen_en"],
+["shentzer","יניב שנצר","Yaniv Shentzer","אמן סאונד ירושלמי שמנגן בחומרים לא צפויים.",0,[
+["פעמוני רוח חסרי רוח","Windless, 2024","שברי טילים שהפכו לפעמוני רוח. אלקטרומגנטים מנגנים בהם אחד אחד, בלי רוח.","https://www.calcalist.co.il/style/article/hjs8ii530"]],"https://www.maariv.co.il/culture/article-1129813"]]],
+["חומר, קהל ורעיון",[
+["fischer","אורס פישר","Urs Fischer","חומרים יומיומיים שנמסים, נרקבים או מתנגשים.",1,[
+["בית לחם","Untitled (Bread House), 2004–2005","בקתה בגודל טבעי מכיכרות לחם, שמתכלה עם הזמן.","https://brantfoundation.org/exhibitions/error/"],
+["מנורה/דובי","Untitled (Lamp/Bear), 2005–2006","דובי ברונזה של שבעה מטרים עם מנורה פועלת על הראש.","https://www.theartstory.org/artist/fischer-urs/"],
+["אתה","You, 2007","במקום לתלות עבודות, בור ענק ברצפת הגלריה.","https://www.thebroad.org/art/urs-fischer"],
+["ללא כותרת, פסלי הנרות","Untitled, 2011","העתק שעווה של פסל מהמאה השש־עשרה, שנמס כמו נר בביאנלה בוונציה.","https://luma.org/en/arles/artists-thinkers-a-z/urs-fischer"]],"https://ocula.com/artists/urs-fischer/"],
+["aiweiwei","איי וויי וויי","Ai Weiwei","חומר, מלאכת יד ופוליטיקה.",0,[
+["גרעיני חמנייה","Sunflower Seeds, 2010","מיליוני גרעיני פורצלן, כל אחד נעשה ביד, על רצפת הטייט מודרן.","https://tate.org.uk/whats-on/tate-modern/unilever-series/unilever-series-ai-weiwei-sunflower-seeds"],
+["הפלת כד משושלת האן","Dropping a Han Dynasty Urn, 1995","שלושה צילומים: מחזיק כד עתיק, מפיל, והכד מתנפץ.","https://smarthistory.org/?p=49933"]],"https://mymodernmet.com/ai-weiwei-art/"],
+["holler","קרסטן הולר","Carsten Höller","המוזיאון כניסוי שהקהל משתתף בו בגוף.",0,[
+["אתר ניסוי","Test Site, 2006","חמש מגלשות ספירליות באולם הטורבינות של הטייט מודרן.","https://www.tate.org.uk/whats-on/tate-modern/unilever-series/unilever-series-carsten-holler-test-site"],
+["חדר מלון מסתובב","Revolving Hotel Room, 2008","חדר מלון על דיסקים מסתובבים בגוגנהיים, שאפשר היה לישון בו.","https://www.gagosian.com/artists/carsten-hller"]],"https://www.gagosian.com/artists/carsten-hller"],
+["basbaum","ריקרדו בסבאום","Ricardo Basbaum","דיאגרמות, השתתפות ושיתוף פעולה.",0,[
+["האם תרצו להשתתף בחוויה אמנותית?","Would you like to participate in an artistic experience?, since 1994","חפץ מתכת נודד בין אנשים בעולם. כל אחד מחליט מה לעשות בו ומתעד.","https://bienal.org.br/?p=51625"]],"https://laescuela.art/en/campus/library/conversations/constructing-the-self-collectively-ricardo-basbaum"]]]
+];
+const R=[["campbell","reisman","כמה מעט צריך כדי לזהות תמונה או נוף"],["kandinsky","marclay","צליל ודימוי מתחלפים זה בזה"],["perich","ferracin","הרמקול עצמו הוא חומר הגלם"],["bertoia","shentzer","מתכת שמצלצלת בעצמה, בלי רמקול"],["horn","fischer","היצירה היא אירוע שקורה בזמן"]];
+const $=i=>document.getElementById(i),A=B.flatMap(b=>b[1]),by=Object.fromEntries(A.map(a=>[a[0],a]));
+const ln=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const img=(a,w)=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(a[0]==="greenberg"?"נגה גרינברג צילום":a[2]+" "+w[1]);
+function tree(){
+ const q=$("q").value.trim().toLowerCase();let n=0;
+ $("tree").innerHTML=B.map(b=>{const l=b[1].filter(a=>!q||JSON.stringify(a.slice(1,6)).toLowerCase().includes(q));n+=l.length;
+  return l.length?`<section class="br"><h2>${b[0]}</h2><div>${l.map(a=>`<button data-a="${a[0]}" class="${a[4]?"me":""}">${a[1]}</button>`).join("")}</div></section>`:""}).join("");
+ $("none").hidden=n>0;$("tree").hidden=!n;
+}
+function show(id){
+ const a=by[id];if(!a){if($("d").open)$("d").close();return}
+ const i=A.indexOf(a),p=A[(i+A.length-1)%A.length],x=A[(i+1)%A.length];
+ $("top").className=a[4]?"me":"";$("nm").textContent=a[1];$("en").textContent=a[2];
+ $("body").innerHTML=`<p>${a[3]}</p>`+a[5].map(w=>`<div class="w"><h3>${w[0]}</h3><small dir="auto">${w[1]}</small><p>${w[2]}</p><nav>${w[3]?ln(w[3],"לעמוד העבודה"):""}${ln(img(a,w),"חיפוש תמונות")}</nav></div>`).join("")
+ +R.filter(r=>r[0]===id||r[1]===id).map(r=>{const o=by[r[0]===id?r[1]:r[0]];return `<button class="rel" data-a="${o[0]}"><b>קרבה אל ${o[1]}</b>${r[2]}</button>`}).join("")
+ +(a[6]?`<div id="more">${ln(a[6],"עוד על האמן ועבודות נוספות")}</div>`:"")
+ +`<div id="pn"><button data-a="${p[0]}">הקודם: ${p[1]}</button><button data-a="${x[0]}">הבא: ${x[1]}</button></div>`;
+ if(!$("d").open)$("d").showModal();$("d").scrollTop=0;
+}
+const route=()=>show(location.hash.slice(1));
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){if(location.hash.slice(1)===b.dataset.a)route();else location.hash=b.dataset.a}else if(e.target===$("d"))$("d").close()});
+$("x").addEventListener("click",()=>$("d").close());
+$("d").addEventListener("close",()=>{if(by[location.hash.slice(1)])location.hash="map"});
+$("q").addEventListener("input",tree);
+addEventListener("hashchange",route);
+tree();route();
+}
+</script>
+</body>
+</html>
