@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>עץ האמנים</title>
-<meta name="claude:search" content="עץ אמנים אינטראקטיבי בעברית: 27 אמנים מסודרים בשישה ענפים לפי החומר של היצירה. לוחצים על שם ונפתח חלון עם עבודות מרכזיות, הסבר קצר וקישורים. יש חיפוש, מעבר בין אמנים קרובים ותצוגת שמות בעברית, באנגלית או בשתיהן. מפת אמנים, אינדקס אמנים, artist map, artist tree.">
+<meta name="claude:search" content="עץ אמנים אינטראקטיבי בעברית: 44 אמנים וקבוצות מסודרים בשבעה ענפים. לוחצים על שם ונפתח חלון עם עבודות מרכזיות, הסבר קצר וקישורים. יש חיפוש, מעבר בין אמנים קרובים ותצוגת שמות בעברית, באנגלית או בשתיהן. מפת אמנים, אינדקס אמנים, artist map, artist tree.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap">
 <style>
@@ -34,7 +34,7 @@ header p{margin:8px 0 16px;max-width:60ch}
 </style>
 <header>
 <h1>עץ האמנים</h1>
-<p>ממה עשויה היצירה? שישה ענפים, 27 אמנים. לחיצה על שם פותחת חלון עם עבודות מרכזיות וקישורים. השמות בצהוב הם אלה שעמר העלה בעצמו.</p>
+<p>ממה עשויה היצירה? שבעה ענפים, 44 אמנים וקבוצות. לחיצה על שם פותחת חלון עם עבודות מרכזיות וקישורים. השמות בצהוב הם אלה שעמר העלה בעצמו.</p>
 <div id="ctl">
 <input id="q" type="search" placeholder="חיפוש אמן או עבודה" aria-label="חיפוש אמן או עבודה">
 <div id="lang" role="group" aria-label="תצוגת השמות">
@@ -130,7 +130,9 @@ const B=[
 ["armitage","מייקל ארמיטאג'","Michael Armitage","צייר קנייתי־בריטי שמצייר בשמן על בד מקליפת עץ.",1,[
 ["צו גן העדן","The Paradise Edict, 2019","נוף טרופי מפתה, ובתוכו דמויות רפאים ואלימות.","https://artreview.com/history-and-homeland-in-michael-armitage-luminous-opaque-paintings/"],
 ["הארץ המובטחת","The Promised Land, 2019","עצרת פוליטית בקניה שמתפרקת לענני גז מדמיע.","https://hyperallergic.com/526153/projects-110-michael-armitage-at-the-museum-of-modern-art/"],
-["ענידה","Necklacing, 2016","ציור קשה על אלימות של המון. מופיע באותה כתבה.","https://hyperallergic.com/526153/projects-110-michael-armitage-at-the-museum-of-modern-art/"]],"https://www.davidzwirner.com/artists/michael-armitage"]]],
+["ענידה","Necklacing, 2016","ציור קשה על אלימות של המון. מופיע באותה כתבה.","https://hyperallergic.com/526153/projects-110-michael-armitage-at-the-museum-of-modern-art/"]],"https://www.davidzwirner.com/artists/michael-armitage"],
+["geva","ציבי גבע","Tsibi Geva","צייר שלוקח דגמים מהרחוב, כמו כאפייה, רשת גדר ובלטות, והופך אותם לציור.",0,[
+["כאפייה (מחווה לעאסם אבו־שקרה)","Keffiyeh (Homage to Asim Abu Shakra), 1992","אקריליק על בד. דגם הכאפייה נראה גם כמו גדר רשת שחוסמת את הציור שמאחוריה. מוזיאון ישראל.",""]],"https://en.wikipedia.org/wiki/Tsibi_Geva"]]],
 ["קול ותדר",[
 ["cardiff","ג'נט קרדיף","Janet Cardiff","קול במרחב, לבד ועם ג'ורג' ביורס מילר.",0,[
 ["המוטט בארבעים קולות","The Forty Part Motet, 2001","ארבעים רמקולים באליפסה, קול אחד בכל רמקול. אפשר ללכת בין הזמרים.","https://cardiffmiller.com/?p=24"],
@@ -149,7 +151,15 @@ const B=[
 ["אטיוד לכלי מיתר","Study for Strings, 2012","יצירה שהלחין פאבל האס בטרזיינשטט, מפורקת לצלילים ומושמעת בתחנת רכבת.","https://britishart.yale.edu/videos/home-artists-conversation-susan-philipsz"]],"https://channel.louisiana.dk/video/susan-philipsz-song-as-a-trigger-of-memory"],
 ["nicolai","קרסטן ניקולאי","Carsten Nicolai (Alva Noto)","אמן ומוזיקאי שהופך תדרים לצורה.",0,[
 ["יונידיספליי","unidisplay, 2012","הקרנה ארוכה בין מראות, שנראית אינסופית ומשחקת בתפיסה.","https://artsandculture.google.com/story/LQXR_HDpGIUxKg"],
-["אמבט גלים","wellenwanne lfo, 2012","תדרים נמוכים שלא שומעים מרעידים מים, והאור מראה את הגלים.","https://www.moma.org/interactives/exhibitions/2013/soundings/artists/8/works/"]],"https://www.carstennicolai.de"]]],
+["אמבט גלים","wellenwanne lfo, 2012","תדרים נמוכים שלא שומעים מרעידים מים, והאור מראה את הגלים.","https://www.moma.org/interactives/exhibitions/2013/soundings/artists/8/works/"]],"https://www.carstennicolai.de"],
+["young","סמסון יאנג","Samson Young","מלחין ואמן שמשתיק את הצליל המרכזי, כדי שישמעו את כל השאר.",0,[
+["מצב מושתק מס' 22: החמישית של צ'ייקובסקי מושתקת","Muted Situation #22: Muted Tchaikovsky's 5th, 2018","תזמורת מנגנת סימפוניה שלמה בכלים מושתקים. נשארים נשימות, הקשות ותנועה.","https://archive.aec.at/prix/244414"]],"https://audiospace.soundingfuture.com/tracks/muted-situation-22-muted-tchaikovsky-s-5th-online-audio-only-version"],
+["sachs","ערן זקס","Eran Sachs","מלחין, מאלתר ואמן סאונד. מנגן בין השאר על מיקסר בלי שום כניסה.",0,[
+["וריאציות אשמדאי","2026","יצירה לסינתיסייזר מוג מ־1969, בהשראת המלחין יוסף טל, שהקים את המרכז למוזיקה אלקטרונית באוניברסיטה העברית.","https://www.imj.org.il/en/exhibitions/overtones-sound-and-art"]],"https://norient.com/esachs"],
+["goldstein","גיא גולדשטיין","Guy Goldstein","מתרגם דימוי לצליל וצליל לדימוי.",0,[
+["פרייגדאנק (חופשי במחשבה)","Freigedank, 2017","הפתיחה לאופרה ריינצי של וגנר מפורקת בין מקלטי רדיו על כיסאות, לצד הקרנת וידאו.","https://jpost.com/israel-news/culture/free-thinker-508419"]],"https://www.jpost.com/Israel-News/Culture/Sights-and-sounds-475668"],
+["weinstein","אורי וויינשטיין","Uri Weinstein","כל רמקול מקבל קול יחיד והופך לדמות.",0,[
+["אפילוג","Epilogue, 2026","רמקולים לבושים חולצות לבנות וחוזרים על שורה אחת מתוך שיר לשלום.","https://www.imj.org.il/en/exhibitions/overtones-sound-and-art"]],"https://www.artport.art/artist/uri-weinstein/?lang=en"]]],
 ["חומר שמצלצל",[
 ["suzuki","יורי סוזוקי","Yuri Suzuki","פסלי צליל צבעוניים שהקהל משחק איתם.",0,[
 ["פריחה קולית","Sonic Bloom, 2021","פרח של קרני דיבור צבעוניות בלונדון, שדרכן אנשים מדברים ומקשיבים.","https://www.dezeen.com/?p=1706684"],
@@ -164,7 +174,16 @@ const B=[
 ["bertoia","הארי ברטויה","Harry Bertoia","מוטות מתכת שמצלצלים במגע, בלי רמקול.",0,[
 ["פסל טונאלי","Tonal Sculpture, 1977","מוטות מתכת שכל עובי ואורך שלהם נותן צליל אחר.","https://www.nga.gov/artworks/65690-tonal-sculpture"],
 ["אסם הסונאמביינט","Sonambient barn","אסם אבן בפנסילבניה עם כתשעים פסלי צליל, שהיה גם אולפן ההקלטות שלו.","https://madmuseum.org/exhibition/atmosphere-enjoyment"],
-["להאזנה: פסלי הסונאמביינט","NPR, 2016","כתבת רדיו עם הקלטות של הפסלים.","https://www.npr.org/2016/03/26/468881945/sound-sculptor-harry-bertoia-created-musical-meditative-art"]],"https://www.sothebys.com/en/digital-catalogues/bertoia-the-sonambient-barn-collection"]]],
+["להאזנה: פסלי הסונאמביינט","NPR, 2016","כתבת רדיו עם הקלטות של הפסלים.","https://www.npr.org/2016/03/26/468881945/sound-sculptor-harry-bertoia-created-musical-meditative-art"]],"https://www.sothebys.com/en/digital-catalogues/bertoia-the-sonambient-barn-collection"],
+["gafni","ניב גפני","Niv Gafni","מערכות של תנועה, צליל וחומר שמתנהגות כמו להקה חיה.",0,[
+["פולקלור","Folklore, 2025","ארבעה גזעי אורן ועשרים משרוקיות פליז שמופעלות באוויר. הגזעים משוחחים בשריקות.","https://www.imj.org.il/en/exhibitions/overtones-sound-and-art"],
+["פאונה","Fauna, 2019","פסלי מתכת שמוצבים יחד כמו להקת בעלי חיים.","https://www.musraramixfest.org.il/2019/program/fauna/"],
+["החולמים","The Dreamers, 2023","חציר, בדים, מתכת ומנועים.","https://artis.art/grants_and_open_calls/grantees/residency_niv_gafni"]],"https://www.narsfoundation.org/artists-curators/profile/niv-gafni"],
+["offbit","קולקטיב אופביט","OFFBiT Collective","קולקטיב מבאר שבע שעובד בין מוזיקה, מיצב, אור והקרנות.",0,[
+["אגל","Droplet, 2026","טיפת מים אחת נופלת על פח, ורמקולים מכפילים אותה בחלל.","https://www.imj.org.il/en/exhibitions/overtones-sound-and-art"]],"https://www.europejazz.net/artist-hubs-artist-led-collectives-1"],
+["russolo","לואיג'י רוסולו","Luigi Russolo","צייר פוטוריסט שבנה מכונות רעש, עשרות שנים לפני הסינתיסייזר.",0,[
+["אמנות הרעשים","L'arte dei rumori, 1913","מניפסט: רעשי העיר והמכונה הם חומר מוזיקלי.","https://en.wikipedia.org/wiki/The_Art_of_Noises"],
+["אינטונרומורי","Intonarumori, c. 1913","תיבות עם ידית ושופר, שכל אחת מפיקה סוג אחר של רעש. אקוסטיות לגמרי.","https://en.wikipedia.org/wiki/Intonarumori"]],"https://en.wikipedia.org/wiki/Luigi_Russolo"]]],
 ["תנועה ומנגנון",[
 ["horn","רבקה הורן","Rebecca Horn","מהרחבות גוף לבישות ועד מכונות שמתנהגות כמעט כמו יצורים חיים.",1,[
 ["חד־קרן","Unicorn, 1970–1972","קרן ארוכה על הראש, שמאלצת את הלובשת ללכת זקוף ולאט.","https://www.tate.org.uk/art/artworks/horn-unicorn-t07842"],
@@ -180,7 +199,13 @@ const B=[
 ["אנכים","Plummets, 2020","עשרה אנכים לאורך אכסדרה, שעוברים מכאוס לסנכרון מלא.","https://www.openu.ac.il/academic/general/catalog-makom/82/"],
 ["קשרים","Strings Attached","פרויקט דיגיטלי במוזיאון תל אביב, עם הכיסא כדימוי חוזר.","https://tamuseum.org.il/en/exhibition/ronen-sharabani-strings-attached/"]],"https://en-arts.tau.ac.il/gallery/mindronen_en"],
 ["shentzer","יניב שנצר","Yaniv Shentzer","אמן סאונד ירושלמי שמנגן בחומרים לא צפויים.",0,[
-["פעמוני רוח חסרי רוח","Windless, 2024","שברי טילים שהפכו לפעמוני רוח. אלקטרומגנטים מנגנים בהם אחד אחד, בלי רוח.","https://www.calcalist.co.il/style/article/hjs8ii530"]],"https://www.maariv.co.il/culture/article-1129813"]]],
+["פעמוני רוח חסרי רוח","Windless, 2024","שברי טילים שהפכו לפעמוני רוח. אלקטרומגנטים מנגנים בהם אחד אחד, בלי רוח.","https://www.calcalist.co.il/style/article/hjs8ii530"]],"https://www.maariv.co.il/culture/article-1129813"],
+["propper","ענת פרופר גולדנברג","Anat Propper Goldenberg","ציירת ואמנית רב־תחומית, מחלוצות האמנות האקולוגית בישראל.",0,[
+["שיקוף","2022","שני דיסקי נחושת מחליקים זה על זה בהנעת ארכובות. הצליל נולד מחיכוך ולא מהקשה.","https://www.imj.org.il/en/exhibitions/overtones-sound-and-art"],
+["שיר הנשים המחכות","Song of the Waiting Women","סדרת עבודות נחושת וצליל על המתנה.","https://www.anat-p.com/texts/"],
+["ירחי נחושת","Copper Moons, 2018","לוחות נחושת עגולים שמונחים זה על זה, ומופע בגלריה באתונה.","https://www.anat-p.com/texts/a-wounded-piece-of-copper/"]],"https://www.anat-p.com/info/"],
+["mendesflohr","איתמר מנדס־פלור","Itamar Mendes-Flohr","מתקשר עם חפצים דוממים בשפה של אנרגיה.",0,[
+["הפרעת רפאים","Ghost Interference, 2022","חמישים מנועים קטנים על מסגרות עץ, ועליהם גבעולי עשב יבשים שרועדים.","https://www.imj.org.il/en/exhibitions/overtones-sound-and-art"]],"https://www.jpost.com/israel-news/culture/article-904762"]]],
 ["חומר, קהל ורעיון",[
 ["fischer","אורס פישר","Urs Fischer","חומרים יומיומיים שנמסים, נרקבים או מתנגשים.",1,[
 ["בית לחם","Untitled (Bread House), 2004–2005","בקתה בגודל טבעי מכיכרות לחם, שמתכלה עם הזמן.","https://brantfoundation.org/exhibitions/error/"],
@@ -194,10 +219,30 @@ const B=[
 ["אתר ניסוי","Test Site, 2006","חמש מגלשות ספירליות באולם הטורבינות של הטייט מודרן.","https://www.tate.org.uk/whats-on/tate-modern/unilever-series/unilever-series-carsten-holler-test-site"],
 ["חדר מלון מסתובב","Revolving Hotel Room, 2008","חדר מלון על דיסקים מסתובבים בגוגנהיים, שאפשר היה לישון בו.","https://www.gagosian.com/artists/carsten-hller"]],"https://www.gagosian.com/artists/carsten-hller"],
 ["basbaum","ריקרדו בסבאום","Ricardo Basbaum","דיאגרמות, השתתפות ושיתוף פעולה.",0,[
-["האם תרצו להשתתף בחוויה אמנותית?","Would you like to participate in an artistic experience?, since 1994","חפץ מתכת נודד בין אנשים בעולם. כל אחד מחליט מה לעשות בו ומתעד.","https://bienal.org.br/?p=51625"]],"https://laescuela.art/en/campus/library/conversations/constructing-the-self-collectively-ricardo-basbaum"]]]
+["האם תרצו להשתתף בחוויה אמנותית?","Would you like to participate in an artistic experience?, since 1994","חפץ מתכת נודד בין אנשים בעולם. כל אחד מחליט מה לעשות בו ומתעד.","https://bienal.org.br/?p=51625"]],"https://laescuela.art/en/campus/library/conversations/constructing-the-self-collectively-ricardo-basbaum"],
+["fainaru","בלו־סימיון פיינרו","Belu-Simion Fainaru","פסל ואמן מיצב, שיצירתו קשורה לשירת פאול צלאן.",0,[
+["צמח מדבר","Talking Plant, 2019","צמח שמגיב למגע ולקול. לפעמים הוא מדקלם שיר, ולפעמים מבקש שיפסיקו.","https://news.uci.edu/2019/06/11/uci-computer-scientists-breathe-life-into-venice-biennale-installations"],
+["ורד האין","Rose of Nothingness, 2015","מים שחורים מטפטפים לבריכה שטוחה ויוצרים אדוות וקצב.","https://www.designboom.com/art/belu-simion-fainarus-rose-of-nothingness-drips-black-water-in-art-basel-2019/"]],"https://www.labiennale.org/en/art/2026/israel"],
+["neustein","יהושע נוישטיין","Joshua Neustein","נייר קרוע, אמנות אדמה ופעולות בנוף.",0,[
+["פרויקט נהר ירושלים","Jerusalem River Project, 1970","רמקולים בוואדי יבש השמיעו נהר זורם. נעשה עם ג'ראר מרקס וג'ורג'ט בלייה.","https://archive.studiointernational.com/SI1972/march/files/basic-html/page51.html"]],"https://en.wikipedia.org/wiki/Joshua_Neustein"],
+["fluxus","פלוקסוס","Fluxus","רשת אמנים סביב ג'ורג' מצ'ונס, שהפכה הוראה קצרה או חפץ זול ליצירה.",0,[
+["מוזיקת טפטוף","George Brecht, Drip Music, 1962","מים מטפטפים מכלי אחד לכלי אחר, והטפטוף הוא הקונצרט.","https://www.moma.org/collection/works/127311"],
+["פלוקסקיט","Fluxkit, 1965","מזוודה עם יצירות קטנות של אמנים רבים, למכירה ולמישוש.","https://www.moma.org/collection/works/126323"]],"https://www.moma.org/interactives/exhibitions/2011/fluxus_editions/"]]],
+["קבוצת לוויתן",[
+["grobman","מיכאיל גרובמן","Michail Grobman","ממייסדי לוויתן. חיבר אוונגרד רוסי עם מיסטיקה יהודית.",0,[
+["מלאך המוות","Angel of Death, 1981","צילום שמוצג בתערוכת הקבוצה.","https://www.imj.org.il/en/exhibitions/inverted-skies-leviathan-group"],
+["אלף־אדמה","1978","אות וקרקע הופכות לסמל אחד. מהעבודות שהוצגו במוזיאון ישראל.",""],
+["שערי הבוקר","1976","מהעבודות שהוצגו במוזיאון ישראל.",""]],"https://en.wikipedia.org/wiki/Michail_Grobman"],
+["ofek","אברהם אופק","Avraham Ofek","צייר ופסל, ממייסדי לוויתן. ידוע בציורי הקיר שלו.",0,[
+["אברהם אופק: גוף עבודה","תערוכה במוזיאון תל אביב","כתבה על התערוכה, על חייו ועל מקומו בקבוצה.","https://www.israelhayom.co.il/article/562127"]],"https://www.imj.org.il/en/exhibitions/inverted-skies-leviathan-group"],
+["ackerman","שמואל אקרמן","Samuel Ackerman","ממייסדי לוויתן. פרש מגילות ענק בתוך הנוף.",0,[
+["מגילה כחולה 5","Blue Scroll 5, 1978","צילום צבע של אחת המגילות שלו.","https://www.imj.org.il/en/exhibitions/inverted-skies-leviathan-group"]],"https://www.newsru.co.il/rest/4dec2026/meseum.html"],
+["yukhvets","בוריס יוחבץ","Boris Yukhvets","הצטרף ללוויתן אחרי שנוסדה.",0,[
+["נשק ליום הדין (מצודה)","1981","מהעבודות שהוצגו במוזיאון ישראל.",""],
+["מנוחה במדבר","1982","מהעבודות שהוצגו במוזיאון ישראל.",""]],"https://russianartarchive.net/en/catalogue/person/PDXRD"]]]
 ];
-const E=["Light, screen and photography","Painting","Voice and frequency","Material that rings","Movement and mechanism","Material, audience and idea"];
-const R=[["campbell","reisman","כמה מעט צריך כדי לזהות תמונה או נוף"],["kandinsky","marclay","צליל ודימוי מתחלפים זה בזה"],["perich","ferracin","הרמקול עצמו הוא חומר הגלם"],["bertoia","shentzer","מתכת שמצלצלת בעצמה, בלי רמקול"],["horn","fischer","היצירה היא אירוע שקורה בזמן"]];
+const E=["Light, screen and photography","Painting","Voice and frequency","Material that rings","Movement and mechanism","Material, audience and idea","The Leviathan group"];
+const R=[["campbell","reisman","כמה מעט צריך כדי לזהות תמונה או נוף"],["kandinsky","marclay","צליל ודימוי מתחלפים זה בזה"],["perich","ferracin","הרמקול עצמו הוא חומר הגלם"],["bertoia","shentzer","מתכת שמצלצלת בעצמה, בלי רמקול"],["horn","fischer","היצירה היא אירוע שקורה בזמן"],["propper","horn","מנוע וארכובה שנותנים לחפץ חיים"],["mendesflohr","zimoun","הרבה מנועים קטנים וחומר טבעי פשוט"],["offbit","fluxus","טיפת מים אחת כיצירה מוזיקלית"],["russolo","demarinis","מכונות שהומצאו כדי להשמיע צליל חדש"],["weinstein","cardiff","קול אחד בכל רמקול"],["geva","armitage","ציור יפה עם מתח פוליטי מתחת לפני השטח"],["neustein","ackerman","פעולה בנוף הישראלי בשנות השבעים"]];
 const $=i=>document.getElementById(i),A=B.flatMap(b=>b[1]),by=Object.fromEntries(A.map(a=>[a[0],a]));
 const ln=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const img=(a,w)=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(a[0]==="greenberg"?"נגה גרינברג צילום":a[2]+" "+w[1]);
